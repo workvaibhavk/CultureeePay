@@ -111,7 +111,7 @@ export default function Page() {
   />
 
   <h1 className="payment-title">
-    Competition Name
+    Pay 5.68rs
   </h1>
 
   <input
