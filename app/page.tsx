@@ -100,46 +100,48 @@ export default function Page() {
   };
 
   return (
-   <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-6 p-6">
-      <img
-        src="/brand.jpeg"
-        alt="Culture Pay"
-        width={1500}
-        height={500}
-        className="w-64 h-auto"
-      />
+  <main className="payment-container">
+  {/* Culture Pay logo */}
+  <img
+    src="/brand.jpeg"
+    alt="Culture Pay"
+    width={300}
+    height={100}
+    className="payment-logo"
+  />
 
-      <h1 className="text-2xl font-bold tracking-wide uppercase">
-        Pay 5.68
-      </h1>
+  <h1 className="payment-title">
+    Competition Name
+  </h1>
 
-      <input
-        type="text"
-        placeholder="Enrollment Number"
-        value={enrollmentNo}
-        onChange={(e) => setEnrollmentNo(e.target.value)}
-        className="bg-black border border-white/40 focus:border-white rounded-full px-6 py-3 w-72 text-white placeholder-white/40 outline-none transition-colors"
-      />
+  <input
+    type="text"
+    placeholder="Enrollment Number"
+    value={enrollmentNo}
+    onChange={(e) => setEnrollmentNo(e.target.value)}
+    className="payment-input"
+  />
 
-      <button
-        onClick={handlePay}
-        disabled={loading}
-        className="bg-white text-black font-semibold px-8 py-3 rounded-full disabled:opacity-40 hover:bg-white/90 transition-colors"
-      >
-        {loading ? "Processing..." : "Pay"}
-      </button>
+  <button
+    onClick={handlePay}
+    disabled={loading}
+    className="payment-button"
+  >
+    {loading ? "Processing..." : "Pay"}
+  </button>
 
-      {status === "success" && (
-        <p className="text-white font-semibold border border-white/30 rounded-full px-4 py-1 text-sm">
-          ✅ Payment successful
-        </p>
-      )}
-      {status === "error" && (
-        <p className="text-white/70 font-semibold border border-white/20 rounded-full px-4 py-1 text-sm">
-          ❌ Payment failed. Try again.
-        </p>
-      )}
-    </main>
+  {status === "success" && (
+    <p className="payment-status payment-status-success">
+      ✅ Payment successful
+    </p>
+  )}
+  
+  {status === "error" && (
+    <p className="payment-status payment-status-error">
+      ❌ Payment failed. Try again.
+    </p>
+  )}
+</main>
     
   );
 }
