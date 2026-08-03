@@ -100,31 +100,46 @@ export default function Page() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-6">
-      <h1 className="text-2xl font-bold">Competition Name</h1>
+   <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-6 p-6">
+      <img
+        src="/brand.jpeg"
+        alt="Culture Pay"
+        width={1500}
+        height={500}
+        className="w-64 h-auto"
+      />
+
+      <h1 className="text-2xl font-bold tracking-wide uppercase">
+        Pay 5.68
+      </h1>
 
       <input
         type="text"
         placeholder="Enrollment Number"
         value={enrollmentNo}
         onChange={(e) => setEnrollmentNo(e.target.value)}
-        className="border rounded px-4 py-2 w-64"
+        className="bg-black border border-white/40 focus:border-white rounded-full px-6 py-3 w-72 text-white placeholder-white/40 outline-none transition-colors"
       />
 
       <button
         onClick={handlePay}
         disabled={loading}
-        className="bg-green-600 text-white px-6 py-2 rounded disabled:opacity-50"
+        className="bg-white text-black font-semibold px-8 py-3 rounded-full disabled:opacity-40 hover:bg-white/90 transition-colors"
       >
         {loading ? "Processing..." : "Pay"}
       </button>
 
       {status === "success" && (
-        <p className="text-green-600 font-semibold">✅ Payment successful!</p>
+        <p className="text-white font-semibold border border-white/30 rounded-full px-4 py-1 text-sm">
+          ✅ Payment successful
+        </p>
       )}
       {status === "error" && (
-        <p className="text-red-600 font-semibold">❌ Payment failed. Try again.</p>
+        <p className="text-white/70 font-semibold border border-white/20 rounded-full px-4 py-1 text-sm">
+          ❌ Payment failed. Try again.
+        </p>
       )}
     </main>
+    
   );
 }
