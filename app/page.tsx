@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-// import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { loadRazorpayScript } from "@/lib/loadRazorpayScript";
 
 declare global {
@@ -10,26 +9,10 @@ declare global {
   }
 }
 
-interface PageProps {
-  params: Promise<{ enr: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-export default async function Home({ params, searchParams }: PageProps) {
-    // const searchParams = useSearchParams();
-    const { enr } = await params;
-    console.log(enr)
+export default function Page() {
   const [enrollmentNo, setEnrollmentNo] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-
-  useEffect(() => {
-    const fromUrl = enr
-    if (fromUrl) {
-      setEnrollmentNo(fromUrl);
-      console.log(fromUrl)
-    }
-  }, [searchParams]);
 
   const handlePay = async () => {
     if (!enrollmentNo.trim()) {
@@ -91,13 +74,11 @@ export default async function Home({ params, searchParams }: PageProps) {
             console.error(err);
             setStatus("error");
           } finally {
-            // Fix 2: Reset loading state only when verification completes
             setLoading(false);
           }
         },
         modal: {
           ondismiss: function () {
-            // Reset loading if user manually closes popup
             setLoading(false);
           },
         },
@@ -111,8 +92,6 @@ export default async function Home({ params, searchParams }: PageProps) {
       });
 
       rzp.open();
-      // Notice: Removed `finally { setLoading(false); }` from here so button 
-      // remains disabled while Razorpay modal is open.
     } catch (err) {
       console.error(err);
       alert("Something went wrong");
